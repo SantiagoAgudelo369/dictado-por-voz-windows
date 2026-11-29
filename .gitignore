@@ -1,0 +1,31 @@
+# binarios, modelos y compilados (pesan gigas, no van al repo)
+*.exe
+*.dll
+*.msi
+*.onnx
+*.gguf
+*.bin
+*.tar.gz
+*.zip
+src/Handy/
+handy-instalado-backup/
+parakeet-retirado/
+appdata/
+
+# audio e historial de dictado (voz y texto personales)
+*.wav
+*.mp3
+hist/
+bench/
+
+# logs
+*.log
+run-out.txt
+run-err.txt
+
+# sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

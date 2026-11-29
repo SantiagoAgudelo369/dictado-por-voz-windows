@@ -1,0 +1,102 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Overlay ORION</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poiret+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vacio: #000000;
+    --luz: #ffffff;
+    --cromo-1: #1a1a1d;
+    --cromo-2: #ffffff;
+    --cromo-3: #4c4c52;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #101014;
+    display: grid;
+    place-items: center;
+    height: 460px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  .escena { display: flex; flex-direction: column; gap: 46px; align-items: center; }
+
+  /* la pastilla, misma silueta y tamano que la de Handy */
+  .pastilla {
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(8, 8, 10, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 999px;
+    padding: 11px 16px 11px 13px;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    min-width: 330px;
+  }
+  .simbolo { width: 26px; height: 26px; display: block; }
+  .simbolo.gira { animation: orbita 5s linear infinite; }
+  @keyframes orbita { to { transform: rotate(360deg); } }
+
+  /* la onda: barras con el gradiente cromo, nunca tinta plana */
+  .onda { display: flex; align-items: center; gap: 4px; height: 22px; flex: 1; }
+  .onda i {
+    width: 3px; border-radius: 2px;
+    background: linear-gradient(180deg, var(--cromo-3) 0%, var(--cromo-2) 50%, var(--cromo-1) 100%);
+  }
+
+  .etiqueta {
+    font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.42); white-space: nowrap;
+  }
+  .cerrar {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    display: grid; place-items: center;
+    color: rgba(255, 255, 255, 0.5); font-size: 12px; line-height: 1;
+  }
+
+  .pie { display: flex; gap: 34px; align-items: center; }
+  .pie span { font-size: 8px; letter-spacing: 0.22em; color: rgba(255,255,255,0.3); text-transform: uppercase; }
+  .titulo { font-family: "Poiret One", serif; font-size: 13px; letter-spacing: 0.42em; color: rgba(255,255,255,0.55); }
+</style>
+
+<div class="escena">
+
+  <!-- estado: grabando -->
+  <div class="pastilla">
+    <img class="simbolo" src="file:///D:/ORION DOCS/BRAND/logos-por-color/ORION-Betelgeuse-rojo-simbolo.png">
+    <div class="onda" id="onda1"></div>
+    <div class="etiqueta">REC · 00:03</div>
+    <div class="cerrar">&times;</div>
+  </div>
+
+  <!-- estado: transcribiendo -->
+  <div class="pastilla">
+    <img class="simbolo gira" src="file:///D:/ORION DOCS/BRAND/logos-por-color/ORION-Oro-simbolo.png">
+    <div class="onda" id="onda2"></div>
+    <div class="etiqueta">PROC · TURBO</div>
+    <div class="cerrar">&times;</div>
+  </div>
+
+  <!-- estado: reposo -->
+  <div class="pastilla" style="min-width:230px">
+    <img class="simbolo" src="file:///D:/ORION DOCS/BRAND/logos-por-color/ORION-Plata-simbolo.png">
+    <div class="etiqueta" style="flex:1">ORION · DICTADO · ES</div>
+    <div class="cerrar">&times;</div>
+  </div>
+
+  <div class="pie">
+    <span>mag 0.42</span>
+    <div class="titulo">ORION</div>
+    <span>ra 05h 55m</span>
+  </div>
+</div>
+
+<script>
+  const alturas1 = [6,11,17,22,15,9,13,20,16,8,12,18,10,6,14,21,13,7];
+  const alturas2 = [4,6,5,7,4,6,8,5,4,7,5,6,4,5,7,4,6,5];
+  const pintar = (id, arr) => {
+    document.getElementById(id).innerHTML =
+      arr.map(h => '<i style="height:' + h + 'px"></i>').join('');
+  };
+  pintar('onda1', alturas1);
+  pintar('onda2', alturas2);
+</script>
