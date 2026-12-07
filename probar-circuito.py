@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Pasa un WAV por el circuito completo: Whisper Turbo y luego el reescritor.
 
-Sirve para ver lo que el Senor deberia haber recibido en un dictado.
+Sirve para ver el texto que deberia haber salido de un dictado.
   python probar-circuito.py <ruta.wav>
 """
 import json

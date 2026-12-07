@@ -3,7 +3,7 @@
 //   node marcar-fuente-orion.js
 //
 // Paleta, del manual Silencio Sideral: negro #000000, luz #FFFFFF y el
-// gradiente cromo #1A1A1D -> #FFFFFF -> #4C4C52. Regla dura del Senor:
+// gradiente cromo #1A1A1D -> #FFFFFF -> #4C4C52. Regla de la marca:
 // el metal va como gradiente, jamas como tinta plana.
 
 const fs = require("fs");

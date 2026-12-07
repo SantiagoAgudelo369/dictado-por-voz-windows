@@ -9,6 +9,9 @@ marca, el prompt en español y las pruebas de medición. El programa base es
 [Handy](https://github.com/cjpais/Handy) (licencia MIT), compilado desde fuente con la marca
 Orión. El código de Handy no se copia aquí.
 
+*English: local voice dictation for Windows with Whisper Turbo on the GPU, built on Handy: setup scripts, a Spanish
+prompt, branding and the measurements behind each choice. Your voice never leaves the machine.*
+
 ## Cómo funciona
 
 | Pieza | Qué usa |
@@ -40,7 +43,7 @@ Orión. El código de Handy no se copia aquí.
 entre sus idiomas, pero se pasa al inglés a mitad de frase y se come audio. Con 34 segundos
 de voz real: Parakeet escribió 22 palabras con errores de sentido, Whisper Turbo escribió 62
 correctas. No tiene arreglo por configuración, su ficha declara que no acepta selección de
-idioma. Quedó retirado.
+idioma, así que quedó retirado.
 
 **El corrector con modelo local quedó apagado.** Aportaba dos palabras por dictado a cambio
 de 10 segundos de espera y 2 GB de memoria de video que le hacían falta a Whisper. En 4 GB
@@ -53,6 +56,24 @@ Whisper Turbo ya puntúa y acentúa bien solo.
 - Windows con GPU compatible con Vulkan (probado en una GTX 1650 de 4 GB).
 - [Handy](https://github.com/cjpais/Handy) compilado desde fuente, o su instalador oficial.
 - Ollama, solo si se quiere el corrector local.
+
+## Instalación y uso
+
+1. Instalar [Handy](https://github.com/cjpais/Handy), abrirlo una vez y cerrarlo.
+2. Con Handy cerrado, dejar la configuración en español con Whisper Turbo en la GPU. El script guarda una copia del
+   archivo de configuración antes de tocarlo y se puede correr las veces que haga falta:
+
+   ```powershell
+   git clone https://github.com/SantiagoAgudelo369/dictado-por-voz-windows
+   cd dictado-por-voz-windows
+   python configurar_handy.py
+   ```
+
+3. Abrir Handy, mantener `ctrl+alt+space` mientras se habla y soltarlo: el texto aparece en el programa que esté al
+   frente. `ctrl+shift+space` pasa además por el corrector local, que pide Ollama con `qwen2.5:3b-instruct`.
+
+La marca Orión es opcional: `src/marcar-fuente-orion.js` la aplica al código de Handy antes de compilarlo con
+`compilar.bat`, y en una instalación ya hecha `marcar-orion.ps1` cambia los íconos y `sonidos-orion.ps1` los sonidos.
 
 ## Licencia
 

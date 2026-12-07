@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Deja Handy configurado para el Senor Agudelo: espanol, GPU, reescritor local.
+"""Deja Handy configurado para dictar en espanol: GPU, atajos y reescritor local.
 
 Se corre con Handy CERRADO. Hace copia de seguridad del settings antes de tocarlo.
 Es idempotente: correrlo dos veces deja el mismo resultado.
